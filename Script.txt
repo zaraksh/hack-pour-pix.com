@@ -1,0 +1,52 @@
+// ==UserScript==
+// @name         Pix.fr Anti-Cheat Patch (Safe Mode)
+// @namespace    http://tampermonkey.net/
+// @version      1.2
+// @description  Patch anti-cheat focus/mouseleave without breaking functionality on app.pix.fr
+// @author       Zaraksh and LeRoiDuMonde
+// @match        https://app.pix.fr/*
+// @run-at       document-idle
+// @grant        none
+// ==/UserScript==
+
+(function () {
+    'use strict';
+
+    console.log('[Tampermonkey] Anti-cheat patch active');
+
+    // Patch window blur and visibilitychange
+    window.addEventListener('blur', (e) => {
+        e.stopImmediatePropagation();
+        console.log('[Tampermonkey] Blocked window blur event');
+    }, true);
+
+    document.addEventListener('visibilitychange', (e) => {
+        if (document.visibilityState !== 'visible') {
+            e.stopImmediatePropagation();
+            console.log('[Tampermonkey] Blocked visibilitychange event');
+        }
+    }, true);
+
+    // Patch mouseleave (only when going outside the page)
+    document.addEventListener('mouseleave', (e) => {
+        if (e.relatedTarget === null || e.relatedTarget === document.documentElement) {
+            e.stopImmediatePropagation();
+            console.log('[Tampermonkey] Blocked suspicious mouseleave');
+        }
+    }, true);
+
+    // Optionally hide the alert box if it still gets rendered
+    const observer = new MutationObserver(() => {
+        const alertBox = document.querySelector('[data-test="alert-message-focused-out-of-window"]');
+        if (alertBox) {
+            alertBox.style.display = 'none';
+            alertBox.setAttribute('aria-hidden', 'true');
+            console.log('[Tampermonkey] Hid anti-cheat alert box');
+        }
+    });
+
+    observer.observe(document.body, {
+        childList: true,
+        subtree: true,
+    });
+})();
