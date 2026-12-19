@@ -61,7 +61,9 @@ Une fois installé et activé, le script fonctionne en arrière-plan sans interv
 
 ## Licence
 
-Ce projet est distribué sous licence MIT. Consultez le fichier `LICENSE` pour plus d'informations.
+Copyright (c) 2026 Zaraksh, LeRoiDuMonde. Tous droits réservés.
+
+Utilisation personnelle autorisée, mais la republication, la redistribution, la modification publique ou la revente sont interdites sans accord écrit.
 
 ---
 
