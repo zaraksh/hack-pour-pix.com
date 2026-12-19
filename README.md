@@ -1,7 +1,7 @@
 # hack-pour-pix.com
 # Pix.fr Anti-Cheat Patch (Safe Mode)
 
-Userscript Tampermonkey (v1.2) conçu pour neutraliser les détections côté client liées au changement d'onglet ou à la perte de focus sur `app.pix.fr`, afin de pouvoir consulter d'autres pages sans déclencher immédiatement l'alerte visuelle.
+Userscript Tampermonkey (v1.3) conçu pour neutraliser les détections côté client liées au changement d'onglet ou à la perte de focus sur `app.pix.fr`, afin de pouvoir consulter d'autres pages sans déclencher immédiatement l'alerte visuelle.
 
 **Auteurs :** Zaraksh et LeRoiDuMonde
 
