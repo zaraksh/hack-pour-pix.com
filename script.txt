@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Anti-détection v3 (fort)
 // @namespace    http://tampermonkey.net/
-// @version      3.0
+// @version      1.3
 // @description  Force visible + bloque visibility/blur/focus
 // @author       Zaraksh et LeRoiDuMonde
 // @match        https://app.pix.fr/*
