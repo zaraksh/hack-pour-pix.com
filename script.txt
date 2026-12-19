@@ -1,52 +1,96 @@
 // ==UserScript==
-// @name         Pix.fr Anti-Cheat Patch (Safe Mode)
+// @name         Anti-détection v3 (fort)
 // @namespace    http://tampermonkey.net/
-// @version      1.2
-// @description  Patch anti-cheat focus/mouseleave without breaking functionality on app.pix.fr
-// @author       Zaraksh and Le Roi Du Monde
+// @version      3.0
+// @description  Force visible + bloque visibility/blur/focus
+// @author       Zaraksh et LeRoiDuMonde
 // @match        https://app.pix.fr/*
-// @run-at       document-idle
 // @grant        none
+// @run-at       document-start
 // ==/UserScript==
 
 (function () {
     'use strict';
 
-    console.log('[Tampermonkey] Anti-cheat patch active');
+    // === Force les propriétés au niveau du prototype (plus difficile à contourner) ===
+    try {
+        Object.defineProperty(Document.prototype, 'hidden', {
+            get: () => false,
+            configurable: true
+        });
+        Object.defineProperty(Document.prototype, 'visibilityState', {
+            get: () => 'visible',
+            configurable: true
+        });
+        Object.defineProperty(Document.prototype, 'hasFocus', {
+            value: () => true,
+            writable: false,
+            configurable: true
+        });
+    } catch (e) {}
 
-    // Patch window blur and visibilitychange
-    window.addEventListener('blur', (e) => {
+    // Force aussi directement sur document
+    const forceVisible = () => {
+        try {
+            Object.defineProperty(document, 'hidden', {
+                get: () => false,
+                configurable: true
+            });
+            Object.defineProperty(document, 'visibilityState', {
+                get: () => 'visible',
+                configurable: true
+            });
+        } catch (e) {}
+    };
+    forceVisible();
+
+    // === Bloque l'ajout d'écouteurs sur les événements sensibles ===
+    const blockedEvents = new Set([
+        'visibilitychange', 'blur', 'focus',
+        'pagehide', 'pageshow', 'freeze', 'resume'
+    ]);
+
+    const originalAdd = EventTarget.prototype.addEventListener;
+    EventTarget.prototype.addEventListener = function (type, listener, options) {
+        if (blockedEvents.has(type)) {
+            // On ignore complètement l'écouteur du site
+            return;
+        }
+        return originalAdd.call(this, type, listener, options);
+    };
+
+    // === Stoppe les événements en phase de capture (très tôt) ===
+    const stop = (e) => {
         e.stopImmediatePropagation();
-        console.log('[Tampermonkey] Blocked window blur event');
-    }, true);
+        e.stopPropagation();
+        e.preventDefault();
+        // On force à nouveau juste après
+        forceVisible();
+    };
 
-    document.addEventListener('visibilitychange', (e) => {
-        if (document.visibilityState !== 'visible') {
-            e.stopImmediatePropagation();
-            console.log('[Tampermonkey] Blocked visibilitychange event');
-        }
-    }, true);
-
-    // Patch mouseleave (only when going outside the page)
-    document.addEventListener('mouseleave', (e) => {
-        if (e.relatedTarget === null || e.relatedTarget === document.documentElement) {
-            e.stopImmediatePropagation();
-            console.log('[Tampermonkey] Blocked suspicious mouseleave');
-        }
-    }, true);
-
-    // Optionally hide the alert box if it still gets rendered
-    const observer = new MutationObserver(() => {
-        const alertBox = document.querySelector('[data-test="alert-message-focused-out-of-window"]');
-        if (alertBox) {
-            alertBox.style.display = 'none';
-            alertBox.setAttribute('aria-hidden', 'true');
-            console.log('[Tampermonkey] Hid anti-cheat alert box');
-        }
+    ['visibilitychange', 'blur', 'focus', 'pagehide', 'pageshow'].forEach(evt => {
+        window.addEventListener(evt, stop, true);
+        document.addEventListener(evt, stop, true);
     });
 
-    observer.observe(document.body, {
-        childList: true,
-        subtree: true,
+    // === Bloque les handlers onXXX ===
+    ['onblur', 'onfocus', 'onvisibilitychange', 'onpagehide', 'onpageshow'].forEach(prop => {
+        try {
+            Object.defineProperty(window, prop, { get: () => null, set: () => {}, configurable: true });
+            Object.defineProperty(document, prop, { get: () => null, set: () => {}, configurable: true });
+        } catch (e) {}
     });
+
+    // === Force en boucle (contre les vérifications périodiques) ===
+    setInterval(forceVisible, 100);
+
+    // Contre PrintScreen
+    window.addEventListener('keyup', (e) => {
+        if (e.key === 'PrintScreen' || e.keyCode === 44) {
+            e.stopImmediatePropagation();
+            e.preventDefault();
+        }
+    }, true);
+
+    console.log('%c[Anti-détection v3] Actif – prototype forcé', 'color: lime; font-weight: bold');
 })();
