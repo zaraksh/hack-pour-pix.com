@@ -3,7 +3,7 @@
 // @namespace    http://tampermonkey.net/
 // @version      1.2
 // @description  Patch anti-cheat focus/mouseleave without breaking functionality on app.pix.fr
-// @author       Zaraksh and LeRoiDuMonde
+// @author       Zaraksh and Le Roi Du Monde
 // @match        https://app.pix.fr/*
 // @run-at       document-idle
 // @grant        none
