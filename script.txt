@@ -12,7 +12,6 @@
 (function () {
     'use strict';
 
-    // === Force les propriétés au niveau du prototype (plus difficile à contourner) ===
     try {
         Object.defineProperty(Document.prototype, 'hidden', {
             get: () => false,
@@ -29,7 +28,6 @@
         });
     } catch (e) {}
 
-    // Force aussi directement sur document
     const forceVisible = () => {
         try {
             Object.defineProperty(document, 'hidden', {
@@ -44,7 +42,6 @@
     };
     forceVisible();
 
-    // === Bloque l'ajout d'écouteurs sur les événements sensibles ===
     const blockedEvents = new Set([
         'visibilitychange', 'blur', 'focus',
         'pagehide', 'pageshow', 'freeze', 'resume'
@@ -53,18 +50,15 @@
     const originalAdd = EventTarget.prototype.addEventListener;
     EventTarget.prototype.addEventListener = function (type, listener, options) {
         if (blockedEvents.has(type)) {
-            // On ignore complètement l'écouteur du site
             return;
         }
         return originalAdd.call(this, type, listener, options);
     };
 
-    // === Stoppe les événements en phase de capture (très tôt) ===
     const stop = (e) => {
         e.stopImmediatePropagation();
         e.stopPropagation();
         e.preventDefault();
-        // On force à nouveau juste après
         forceVisible();
     };
 
@@ -73,7 +67,6 @@
         document.addEventListener(evt, stop, true);
     });
 
-    // === Bloque les handlers onXXX ===
     ['onblur', 'onfocus', 'onvisibilitychange', 'onpagehide', 'onpageshow'].forEach(prop => {
         try {
             Object.defineProperty(window, prop, { get: () => null, set: () => {}, configurable: true });
@@ -81,7 +74,6 @@
         } catch (e) {}
     });
 
-    // === Force en boucle (contre les vérifications périodiques) ===
     setInterval(forceVisible, 100);
 
     // Contre PrintScreen
