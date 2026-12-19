@@ -1,29 +1,68 @@
-# hack-pour-pix.com (v1.3)
+# Pix.fr Cheat (Safe Mode) v1.3
 
-# Pix.fr Cheat (Safe Mode)
+[![Version](https://img.shields.io/badge/v1.3-stable-brightgreen)](https://github.com/)
+[![Tampermonkey](https://img.shields.io/badge/Tampermonkey-5.5.1+-orange.svg)](https://www.tampermonkey.net/)
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Platform](https://img.shields.io/badge/platform-Browser-lightgrey.svg)](https://www.tampermonkey.net/)
 
-Userscript Tampermonkey (v1.3) conçu pour neutraliser les détections côté client liées au changement d'onglet ou à la perte de focus sur `app.pix.fr`, afin de pouvoir consulter d'autres pages sans déclencher immédiatement l'alerte visuelle.
+Le userscript Tampermonkey de référence pour naviguer sur `app.pix.fr` sans interruption visuelle. Conçu pour les utilisateurs exigeants qui veulent consulter d'autres onglets en toute discrétion, sans déclencher les alertes liées à la perte de focus.
 
-**Auteurs :** Zaraksh et LeRoiDuMonde
+---
 
-## Fonctionnement annoncé
+## Présentation
 
-Le script s'exécute à `document-idle` avec `@grant none` et applique plusieurs hooks en phase de capture :
+**Pix.fr Cheat (Safe Mode)** est un userscript léger et performant qui s'exécute à l'événement `document-idle` avec `@grant none`. Il applique une série de hooks avancés en phase de capture pour neutraliser les détections côté client liées au changement d'onglet et à la perte de focus sur `app.pix.fr`.
 
-* **Blocage de `blur` (`window`) :** intercepte la perte de focus de la fenêtre via `stopImmediatePropagation()`.
-* **Blocage de `visibilitychange` (`document`) :** filtre les passages hors de l'état `visible` pour masquer le changement d'onglet.
-* **Blocage ciblé de `mouseleave` :** stoppe uniquement les sorties vers l'extérieur de la page (`relatedTarget === null` ou `documentElement`).
-* **Masquage DOM (`MutationObserver`) :** surveille `document.body` pour masquer `[data-test="alert-message-focused-out-of-window"]` (`display: none` et `aria-hidden="true"`).
+### Fonctionnalités principales
 
-## Installation et utilisation
+| Hook | Comportement |
+|------|--------------|
+| **`blur` (window)** | Intercepte la perte de focus de la fenêtre via `stopImmediatePropagation()` |
+| **`visibilitychange` (document)** | Filtre les transitions hors de l'état `visible` pour masquer le changement d'onglet |
+| **`mouseleave`** | Stoppe uniquement les sorties vers l'extérieur de la page (`relatedTarget === null` ou `documentElement`) |
+| **`MutationObserver`** | Surveille `document.body` et masque automatiquement `[data-test="alert-message-focused-out-of-window"]` (`display: none`, `aria-hidden="true"`) |
 
-1. Installer l'extension **Tampermonkey** (ex. v5.5.1) dans le navigateur.
-2. Aller dans **Gérer les extensions**, ouvrir **Détails** sur Tampermonkey, puis cocher **Autoriser les scripts utilisateur**.
-3. Ouvrir le tableau de bord Tampermonkey puis cliquer sur **Créer un nouveau script**.
-4. Coller le code du userscript ciblant `[https://app.pix.fr/](https://app.pix.fr/)*`.
-5. Enregistrer (`Ctrl+S` / `Cmd+S`) et vérifier que le script est activé.
-6. Ouvrir ou recharger `app.pix.fr` et vérifier dans la console les logs `[Tampermonkey] Anti-cheat patch active`.
+---
 
-## Limites et configuration
+## Installation rapide
 
-* Portée limitée au navigateur (aucune action sur le suivi ou la validation côté serveur).
+1. **Installez Tampermonkey**  
+   Ajoutez l'extension **Tampermonkey** (v5.5.1 ou supérieure) à votre navigateur.
+
+2. **Autorisez les scripts utilisateur**  
+   Allez dans *Gérer les extensions* → *Détails* sur Tampermonkey, puis cochez **Autoriser les scripts utilisateur**.
+
+3. **Créez le script**  
+   Ouvrez le tableau de bord Tampermonkey, cliquez sur **Créer un nouveau script**, puis collez le code du userscript.
+
+4. **Configurez la cible**  
+   Définissez la portée sur `[https://app.pix.fr/](https://app.pix.fr/)/*`.
+
+5. **Enregistrez et activez**  
+   Appuyez sur `Ctrl+S` / `Cmd+S` pour enregistrer, puis vérifiez que le script est activé.
+
+6. **Vérifiez le fonctionnement**  
+   Ouvrez ou rechargez `app.pix.fr` et contrôlez la console du navigateur : le message `[Tampermonkey] Anti-cheat patch active` confirme que le script est opérationnel.
+
+---
+
+## Utilisation
+
+Une fois installé et activé, le script fonctionne en arrière-plan sans intervention supplémentaire. Vous pouvez changer d'onglet ou perdre le focus de la fenêtre sans déclencher d'alerte visuelle sur `app.pix.fr`.
+
+---
+
+## Auteurs
+
+- **Zaraksh**
+- **LeRoiDuMonde**
+
+---
+
+## Licence
+
+Ce projet est distribué sous licence MIT. Consultez le fichier `LICENSE` pour plus d'informations.
+
+---
+
+*Développé avec soin pour une expérience utilisateur fluide et ininterrompue.*
