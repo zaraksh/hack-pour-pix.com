@@ -4,7 +4,6 @@
 [![Tampermonkey](https://img.shields.io/badge/Tampermonkey-5.5.1+-orange.svg)](https://www.tampermonkey.net/)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Browser-lightgrey.svg)](https://www.tampermonkey.net/)
-![Static Badge](https://img.shields.io/badge/Do%20u%20like%20me?logoColor=red)
 
 Le userscript Tampermonkey de référence pour naviguer sur `app.pix.fr` sans interruption visuelle. Conçu pour les utilisateurs exigeants qui veulent consulter d'autres onglets en toute discrétion, sans déclencher les alertes liées à la perte de focus.
 
